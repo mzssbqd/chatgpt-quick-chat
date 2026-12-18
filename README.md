@@ -1,22 +1,22 @@
 # ChatGPT Quick Chat
 
-Press <kbd>⌥ Option</kbd> + <kbd>Space</kbd> to ask ChatGPT a question from anywhere on your Mac. Send it, read the reply, then press the same shortcut to get back to work.
+A floating ChatGPT window for macOS. Press <kbd>⌥ Option</kbd> + <kbd>Space</kbd> to open it on the display under your pointer.
 
 <p align="center">
-  <img src="docs/images/compact.png" width="520" alt="The floating input bar with a question in Chinese asking how to take a screenshot of one window on a Mac.">
+  <img src="docs/images/compact.png" width="520" alt="A compact prompt asking how to take a screenshot of a single window on a Mac.">
 </p>
 
-Quick Chat opens on the screen under your pointer. Type a question or paste a screenshot. When you send it, the bar expands into a conversation, with room for a follow-up.
+Type a question or paste a screenshot. The window expands when you send the message. Pin the reply above your other windows to keep it in view, or press <kbd>⌥ Space</kbd> again to hide it.
 
 <p align="center">
-  <img src="docs/images/expanded.png" width="390" alt="The same conversation expanded to show the reply, formatted keyboard shortcuts and a follow-up field.">
+  <img src="docs/images/expanded.png" width="360" alt="The expanded conversation with keyboard shortcuts for taking a screenshot and a field for follow-up questions.">
 </p>
 
-The app loads [chatgpt.com](https://chatgpt.com/) in a native macOS panel using WebKit. You sign in with your ChatGPT account. The website handles uploads, messages and replies. No API key is needed.
+Quick Chat runs [chatgpt.com](https://chatgpt.com/) in a WebKit panel. Sign in with your ChatGPT account. Messages, attachments and replies go through the website. No API key is required.
 
-## Build and open
+## Build and run
 
-You'll need **macOS 14 or later** and **Xcode**. The build script creates a universal app for Apple silicon and Intel Macs.
+Requires macOS 14 or later and Xcode. The build produces a universal app for Apple silicon and Intel Macs.
 
 ```sh
 git clone https://github.com/mzssbqd/chatgpt-quick-chat.git
@@ -25,18 +25,16 @@ bash scripts/build.sh
 open build/chatgpt-quick-chat.app
 ```
 
-On first launch, click the Quick Chat icon in the menu bar and choose **显示完整页面** (Show Full Page) to sign in. The app menus are in Simplified Chinese. The Dock icon is hidden by default.
+The app starts in the menu bar. Choose **显示完整页面** (Show Full Page) to sign in. The menu labels are in Simplified Chinese.
 
-## Pick up where you left off
+## Resuming a conversation
 
-- **Keep a reply in view.** Click the pin in the expanded window to keep it above other apps while you work.
-- **Hide the window.** Press <kbd>⌥ Space</kbd> or <kbd>⌘ W</kbd>. By default, you can reopen the same conversation for 30 minutes. A reply that continues to arrive while the window is hidden restarts that timer.
-- **Start fresh.** In the menu bar, choose **会话重置时间** (Reset Interval). Pick a time limit, **每次打开** (Every Time) or **从不** (Never).
+Quick Chat keeps the conversation open for 30 minutes after you hide the window. If a reply is still coming in, the timer restarts with each update. After the interval expires, the next press of <kbd>⌥ Space</kbd> starts a new chat.
 
-If another app has claimed the shortcut, choose **打开对话** (Open Chat) from the menu bar. If the compact bar stops working after a website update, **显示完整页面** opens the full site.
+Use **会话重置时间** (Reset Interval) to choose 5, 15, 30 or 60 minutes, start fresh every time, or turn off automatic resets. If another app uses the shortcut, **打开对话** (Open Chat) is available from the menu bar.
 
 ## Source
 
-[main.swift](Sources/ChatPanel/main.swift) starts the app. [Launcher.swift](Sources/ChatPanel/Launcher.swift) registers the shortcut and builds the menu. [Conversation.swift](Sources/ChatPanel/Conversation.swift) manages the web view, window size and reset timer. The [web adapter and styles](Sources/ChatPanel/Web/) fit the composer into the compact panel.
+[main.swift](Sources/ChatPanel/main.swift) starts the app. [Launcher.swift](Sources/ChatPanel/Launcher.swift) owns the menu and global shortcut. [Conversation.swift](Sources/ChatPanel/Conversation.swift) manages the window and reset timer. The [web adapter and CSS](Sources/ChatPanel/Web/) handle the compact layout.
 
 [Build scripts](scripts/) · [MIT license](LICENSE)
